@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Jugos Naturales</title>
+
+<style>
+body {
+    font-family: Arial;
+    background-color: #e6f2e6;
+    text-align: center;
+    padding: 30px;
+}
+
+.caja {
+    background: white;
+    padding: 20px;
+    width: 320px;
+    margin: auto;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+input, button {
+    width: 90%;
+    padding: 8px;
+    margin: 5px;
+}
+
+button {
+    background: #4caf50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.producto {
+    background: #f2f2f2;
+    padding: 8px;
+    margin: 5px;
+    border-radius: 5px;
+}
+
+.producto img {
+    width: 100%;
+    border-radius: 5px;
+    cursor: zoom-in;
+}
+.producto:hover{
+    transform:scale(1.03);
+    transition:0.3s;
+}
+
+/* Modal zoom */
+#modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+#modal img {
+    margin-top: 50px;
+    max-width: 90%;
+    max-height: 80%;
+    border: 5px solid white;
+    border-radius: 10px;
+}
+
+/* CARRUSEL */
+.carrusel {
+    position: relative;
+    max-width: 500px;
+    margin: 15px auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+.carrusel img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: none;
+    cursor: pointer;
+}
+.carrusel img.activa {
+    display: block;
+}
+.carrusel button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+.anterior { left: 10px; }
+.siguiente { right: 10px; }
+
+
+/* CHATBOT */
+#chatBtn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;border-radius:50%;z-index:999;}
+#chatBox{display:none;position:fixed;bottom:90px;right:20px;width:300px;background:white;border:1px solid #ccc;border-radius:10px;padding:10px;z-index:999;}
+#chatMensajes{height:200px;overflow-y:auto;text-align:left;border:1px solid #ddd;padding:5px;margin-bottom:5px;}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="caja" id="login">
+<h2>Iniciar Sesión</h2>
+
+<input type="password" id="usuario" placeholder="Usuario">
+<button onclick="verUsuario()">Ver usuario</button>
+
+<input type="password" id="password" placeholder="Contraseña">
+<button onclick="verPassword()">Ver contraseña</button>
+
+<button onclick="login()">Entrar</button>
+
+<p id="mensaje"></p>
+</div>
+
+<!-- CATÁLOGO -->
+<div class="caja" id="catalogo" style="display:none;">
+<h2>Jugos Naturales</h2>
+<p>Todos a $20</p>
+
+<p id="bienvenida"></p>
+<p id="contador"></p>
+
+<div class="carrusel">
+<img class="slide activa" src="https://cdn.pixabay.com/photo/2017/01/20/00/30/orange-1995056_1280.jpg" onclick="zoom(this)">
+<img class="slide" src="https://cdn.pixabay.com/photo/2017/06/02/18/24/smoothie-2368249_1280.jpg" onclick="zoom(this)">
+<img class="slide" src="https://cdn.pixabay.com/photo/2016/03/05/19/02/carrot-1239428_1280.jpg" onclick="zoom(this)">
+<img class="slide" src="https://cdn.pixabay.com/photo/2016/07/28/01/46/strawberry-juice-1543167_1280.jpg" onclick="zoom(this)">
+<img class="slide" src="https://cdn.pixabay.com/photo/2016/07/28/01/46/pineapple-juice-1543168_1280.jpg" onclick="zoom(this)">
+<button class="anterior" onclick="cambiarSlide(-1)">❮</button>
+<button class="siguiente" onclick="cambiarSlide(1)">❯</button>
+</div>
+
+
+<div class="producto" title="Naranja">
+    <p>Naranja</p>
+    <img src="https://cdn.pixabay.com/photo/2017/01/20/00/30/orange-1995056_1280.jpg" onclick="zoom(this)" alt="Naranja jugo">
+    <button onclick="agregar('Naranja')">Agregar</button>
+</div>
+
+<div class="producto" title="Verde">
+    <p>Verde</p>
+    <img src="https://cdn.pixabay.com/photo/2017/06/02/18/24/smoothie-2368249_1280.jpg" onclick="zoom(this)" alt="Jugo verde">
+    <button onclick="agregar('Verde')">Agregar</button>
+</div>
+
+<div class="producto" title="Zanahoria">
+    <p>Zanahoria</p>
+    <img src="https://cdn.pixabay.com/photo/2016/03/05/19/02/carrot-1239428_1280.jpg" onclick="zoom(this)" alt="Jugo de zanahoria">
+    <button onclick="agregar('Zanahoria')">Agregar</button>
+</div>
+
+<div class="producto" title="Fresa">
+    <p>Fresa</p>
+    <img src="https://cdn.pixabay.com/photo/2016/07/28/01/46/strawberry-juice-1543167_1280.jpg" onclick="zoom(this)" alt="Jugo de fresa">
+    <button onclick="agregar('Fresa')">Agregar</button>
+</div>
+
+<div class="producto" title="Piña">
+    <p>Piña</p>
+    <img src="https://cdn.pixabay.com/photo/2016/07/28/01/46/pineapple-juice-1543168_1280.jpg" onclick="zoom(this)" alt="Jugo de piña">
+    <button onclick="agregar('Piña')">Agregar</button>
+</div>
+
+<div class="producto" title="Mango">
+    <p>Mango</p>
+    <img src="https://cdn.pixabay.com/photo/2017/08/07/00/47/mango-2599585_1280.jpg" onclick="zoom(this)" alt="Jugo de mango">
+    <button onclick="agregar('Mango')">Agregar</button>
+</div>
+
+<div class="producto" title="Sandía">
+    <p>Sandía</p>
+    <img src="https://cdn.pixabay.com/photo/2017/06/02/18/24/watermelon-2368248_1280.jpg" onclick="zoom(this)" alt="Jugo de sandía">
+    <button onclick="agregar('Sandía')">Agregar</button>
+</div>
+
+<button onclick="verCarrito()">Ver carrito</button>
+<button onclick="irAdmin()" id="btnAdmin" style="display:none;">Panel Admin</button>
+<button onclick="salir()">Cerrar sesión</button>
+</div>
+
+<!-- CARRITO -->
+<div class="caja" id="carrito" style="display:none;">
+<h2>Carrito</h2>
+<ul id="lista"></ul>
+<p id="total"></p>
+<button onclick="volver()">Volver</button>
+<button onclick="vaciar()">Vaciar</button>
+</div>
+
+<!-- ADMIN -->
+<div class="caja" id="admin" style="display:none;">
+<h2>Panel Administrador</h2>
+<p id="infoUsuario"></p>
+<p id="totalVentas"></p>
+<button onclick="regresarCatalogo()">Regresar</button>
+</div>
+
+<!-- MODAL ZOOM -->
+<div id="modal" onclick="cerrarZoom()">
+    <img id="imgZoom" alt="Zoom de imagen">
+</div>
+
+<script>
+let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+let usuarioActual = "";
+
+// LOGIN
+function login(){
+    let u = document.getElementById("usuario").value;
+    let p = document.getElementById("password").value;
+
+    if((u === "admin" && p === "1234") || (u === "invitado" && p === "1234")){
+        usuarioActual = u;
+        document.getElementById("login").style.display="none";
+        document.getElementById("catalogo").style.display="block";
+        document.getElementById("bienvenida").textContent = "Bienvenido: " + u;
+        if(u === "admin"){ document.getElementById("btnAdmin").style.display="block"; }
+        actualizarContador();
+    } else {
+        document.getElementById("mensaje").innerHTML="Datos incorrectos";
+    }
+}
+
+function verUsuario(){ let input = document.getElementById("usuario"); input.type = input.type==="password" ? "text" : "password"; }
+function verPassword(){ let input = document.getElementById("password"); input.type = input.type==="password" ? "text" : "password"; }
+
+// AGREGAR (ahora con control de cantidad y precio)
+function agregar(nombre){
+    const idx = carrito.findIndex(item => item.nombre === nombre);
+    if(idx >= 0){
+        carrito[idx].cantidad += 1;
+    } else {
+        carrito.push({ nombre, precio: 20, cantidad: 1 });
+    }
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    document.getElementById('sonido')?.play();
+    actualizarContador();
+}
+
+// Contador del catálogo (productos en carrito)
+function actualizarContador(){
+    const totalProductos = carrito.reduce((sum, it) => sum + it.cantidad, 0);
+    document.getElementById("contador").textContent = "Productos: " + totalProductos;
+}
+
+// CARRITO
+function verCarrito(){
+    document.getElementById("catalogo").style.display="none";
+    document.getElementById("carrito").style.display="block";
+    let lista = document.getElementById("lista");
+    lista.innerHTML="";
+    if(carrito.length === 0){
+        lista.innerHTML = "<p>Carrito vacío</p>";
+    } else {
+        carrito.forEach((item, idx) => {
+            let li = document.createElement("li");
+            li.innerHTML = `${item.nombre} - ${item.cantidad} x ${item.precio.toLocaleString("es-ES", {style: "currency", currency: "EUR"})}` +
+                           ` <button onclick="incrementar(${idx})">+</button>` + ` <button onclick="decrementar(${idx})">-</button>` +
+                           ` <button onclick="eliminar(${idx})">Eliminar</button>`;
+            lista.appendChild(li);
+        });
+    }
+    const total = carrito.reduce((sum, it) => sum + it.precio * it.cantidad, 0);
+    document.getElementById("total").textContent = "Total: " + total.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
+}
+function incrementar(index){
+    carrito[index].cantidad += 1;
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    actualizarContador();
+    verCarrito();
+}
+function decrementar(index){
+    carrito[index].cantidad -= 1;
+    if(carrito[index].cantidad <= 0){
+        carrito.splice(index,1);
+    }
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    actualizarContador();
+    verCarrito();
+}
+function eliminar(index){
+    carrito.splice(index, 1);
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    actualizarContador();
+    verCarrito();
+}
+function volver(){
+    document.getElementById("carrito").style.display="none";
+    document.getElementById("catalogo").style.display="block";
+}
+function vaciar(){
+    if(confirm('¿Vaciar carrito?')){
+        carrito = [];
+        localStorage.removeItem('carrito');
+        actualizarContador();
+        verCarrito();
+    }
+}
+
+// ADMIN
+function irAdmin(){
+    document.getElementById("catalogo").style.display="none";
+    document.getElementById("admin").style.display="block";
+    document.getElementById("infoUsuario").textContent = "Usuario actual: " + usuarioActual;
+    document.getElementById("totalVentas").textContent = "Productos vendidos (simulado): " + carrito.reduce((s,i)=>s+i.cantidad,0);
+}
+function regresarCatalogo(){ document.getElementById("admin").style.display="none"; document.getElementById("catalogo").style.display="block"; }
+function salir(){ location.reload(); }
+
+// ZOOM
+function zoom(img){ document.getElementById("modal").style.display="block"; document.getElementById("imgZoom").src = img.src; }
+function cerrarZoom(){ document.getElementById("modal").style.display="none"; }
+
+// CARRUSEL
+let slideActual = 0;
+
+function mostrarSlide(n){
+    const slides = document.getElementsByClassName("slide");
+
+    if(n >= slides.length){ slideActual = 0; }
+    else if(n < 0){ slideActual = slides.length - 1; }
+    else { slideActual = n; }
+
+    for(let i=0;i<slides.length;i++){
+        slides[i].classList.remove("activa");
+    }
+
+    slides[slideActual].classList.add("activa");
+}
+
+function cambiarSlide(n){
+    mostrarSlide(slideActual + n);
+}
+
+setInterval(function(){
+    mostrarSlide(slideActual + 1);
+},3000);
+
+
+function toggleChat(){
+ let c=document.getElementById('chatBox');
+ c.style.display=(c.style.display==='block')?'none':'block';
+}
+function enviarChat(){
+ let entrada=document.getElementById('chatInput');
+ let msg=entrada.value.toLowerCase().trim();
+ if(!msg)return;
+ let area=document.getElementById('chatMensajes');
+ area.innerHTML += '<p><b>Tú:</b> '+msg+'</p>';
+ let respuesta='No entendí tu pregunta.';
+ if(msg.includes('hola')) respuesta='Bienvenido a Jugos Naturales 🍹';
+ else if(msg.includes('precio')) respuesta='Todos los jugos cuestan $20.';
+ else if(msg.includes('producto')||msg.includes('jugo')) respuesta='Tenemos Naranja, Verde, Zanahoria, Fresa, Piña, Mango y Sandía.';
+ else if(msg.includes('carrito')) respuesta='Tienes '+carrito.reduce((s,i)=>s+i.cantidad,0)+' productos en tu carrito.';
+ else if(msg.includes('horario')) respuesta='Nuestro horario es de 8:00 AM a 6:00 PM.';
+ else if(msg.includes('ayuda')) respuesta='Puedes agregar productos al carrito y ampliar imágenes.';
+ area.innerHTML += '<p><b>Bot:</b> '+respuesta+'</p>';
+ entrada.value='';
+ area.scrollTop=area.scrollHeight;
+}
+
+</script>
+
+
+<button id="chatBtn" onclick="toggleChat()">💬</button>
+<div id="chatBox">
+<h3>Asistente</h3>
+<div id="chatMensajes"><p><b>Bot:</b> Hola, soy el asistente de Jugos Naturales 🍹</p></div>
+<input type="text" id="chatInput" placeholder="Escribe aquí">
+<button onclick="enviarChat()">Enviar</button>
+</div>
+
+
+<audio id="sonido">
+<source src="https://www.soundjay.com/buttons/button-09.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
